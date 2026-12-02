@@ -59,11 +59,15 @@ uniform float uStreak; uniform float uRgbShift; uniform float uParallax; uniform
 uniform float uCornerRadius; uniform float uBlur; uniform float uBlurZone; uniform float uAberration; uniform float uGrain;
 uniform float uTime; uniform float uShimmer; uniform float uShimmerScale; uniform float uShimmerSpeed; uniform float uShimmerZone;
 uniform float uBackside; uniform float uFogStrength; uniform vec3 uBackground; uniform float uIntro; uniform float uDecode;
+uniform float uStacked;
 varying vec2 vUv; varying float vShade; varying float vFog; varying float vParallax; varying float vFacing;
 vec2 imageScale; vec2 imageOffset;
 vec2 coverUv(vec2 uv) { return (clamp(uv, 0.0, 1.0) - 0.5) * imageScale + 0.5 - imageOffset; }
+// a stacked video carries its picture in the top half and its alpha, as gray, in the bottom half
+vec2 colUv(vec2 t) { return uStacked > 0.5 ? vec2(t.x, clamp(0.5 + 0.5 * t.y, 0.502, 1.0)) : t; }
+vec2 matteUv(vec2 t) { return vec2(t.x, clamp(0.5 * t.y, 0.0, 0.498)); }
 vec3 splitColor(vec2 uv, vec2 shift, float lod) {
-  return vec3(textureLod(uMap, coverUv(uv + shift), lod).r, textureLod(uMap, coverUv(uv), lod).g, textureLod(uMap, coverUv(uv - shift), lod).b);
+  return vec3(textureLod(uMap, colUv(coverUv(uv + shift)), lod).r, textureLod(uMap, colUv(coverUv(uv)), lod).g, textureLod(uMap, colUv(coverUv(uv - shift)), lod).b);
 }
 vec3 gather(vec2 uv, vec2 shift, float radius, float streak, float pixelLod, int count) {
   vec2 texels = uTextureSize * imageScale;
@@ -133,7 +137,10 @@ void main() {
   vec2 gradX = dFdx(base); vec2 gradY = dFdy(base);
   float alpha = edgeMask(p, max(radius * 0.6, worldPerPixel * 0.75));
   if (alpha < 0.002 || vFacing < 0.0) discard;
-  vec3 color = vec3(textureGrad(uMap, coverUv(uv + shift), gradX, gradY).r, textureGrad(uMap, base, gradX, gradY).g, textureGrad(uMap, coverUv(uv - shift), gradX, gradY).b);
+  vec2 gs = uStacked > 0.5 ? vec2(1.0, 0.5) : vec2(1.0);
+  vec2 gx = gradX * gs, gy = gradY * gs;
+  vec3 color = vec3(textureGrad(uMap, colUv(coverUv(uv + shift)), gx, gy).r, textureGrad(uMap, colUv(base), gx, gy).g, textureGrad(uMap, colUv(coverUv(uv - shift)), gx, gy).b);
+  float matte = uStacked > 0.5 ? clamp(textureGrad(uMap, matteUv(base), gx, gy).g * 1.02 - 0.01, 0.0, 1.0) : textureGrad(uMap, base, gradX, gradY).a;
   float radiusPixels = uBlur * edge;
   float streakPixels = abs(streak) * uSlide.x / worldPerPixel;
   float blurPixels = max(radiusPixels, streakPixels);
@@ -149,7 +156,7 @@ void main() {
   color *= vShade;
   if (!gl_FrontFacing) color *= uBackside;
   color = mix(color, uBackground, vFog * uFogStrength);
-  gl_FragColor = vec4(color, alpha * uIntro);
+  gl_FragColor = vec4(color, alpha * matte * uIntro);
   #include <colorspace_fragment>
   float n = hash(vec3(gl_FragCoord.xy, floor(uTime * 24.0)));
   gl_FragColor.rgb = overlayGrain(gl_FragColor.rgb, n, uGrain);
@@ -213,7 +220,7 @@ export class Carousel {
     this.meshes = slides.map((s, i) => {
       const mat = new THREE.ShaderMaterial({
         vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, transparent: true, depthWrite: false,
-        uniforms: { ...shared, uMap: { value: null }, uCover: { value: new THREE.Vector2(1, 1) }, uSlide: { value: new THREE.Vector2(1, 1) }, uFocus: { value: 0 }, uTextureSize: { value: new THREE.Vector2(1, 1) }, uDecode: { value: 0 } },
+        uniforms: { ...shared, uMap: { value: null }, uCover: { value: new THREE.Vector2(1, 1) }, uSlide: { value: new THREE.Vector2(1, 1) }, uFocus: { value: 0 }, uTextureSize: { value: new THREE.Vector2(1, 1) }, uDecode: { value: 0 }, uStacked: { value: 0 } },
       });
       const mesh = new THREE.Mesh(this.geometry, mat);
       mesh.frustumCulled = false;
@@ -562,7 +569,9 @@ export class Carousel {
       tex.minFilter = THREE.LinearMipmapLinearFilter;
       mat.uniforms.uMap.value = tex;
       mat.uniforms.uDecode.value = 1;
-      mat.uniforms.uTextureSize.value.set(v.videoWidth, v.videoHeight);
+      const stacked = v.videoHeight > v.videoWidth;            // picture over matte
+      mat.uniforms.uStacked.value = stacked ? 1 : 0;
+      mat.uniforms.uTextureSize.value.set(v.videoWidth, stacked ? v.videoHeight / 2 : v.videoHeight);
       still.dispose();
     }, { once: true });
     v.play().catch(() => {});
