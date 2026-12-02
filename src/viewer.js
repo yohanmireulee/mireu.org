@@ -152,7 +152,8 @@ export class Viewer {
 
   fitDistance(target, dir) {
     const W = this.host.clientWidth || 1, H = this.host.clientHeight || 1;
-    const padTop = 110, padBottom = 96, padSide = Math.min(64, W * 0.06);
+    const narrow = W < 600;
+    const padTop = narrow ? 84 : 110, padBottom = narrow ? 140 : 96, padSide = Math.min(64, W * 0.06);
     const t = Math.tan((this.camera.fov * DEG) / 2);
     const tanV = t * Math.max(0.3, (H - padTop - padBottom) / H);
     const tanH = t * (W / H) * Math.max(0.3, (W - padSide * 2) / W);

@@ -21,7 +21,7 @@ export function showContact(page, { onDone } = {}) {
         <section class="ct-intro">
           <p class="label ct-kicker">Contact</p>
           <h1 class="ct-title"><span class="ph-row">${letters("Say hello.", 0.3)}</span></h1>
-          <p class="ct-lede">Send a note with the form, or reveal my email address to write from your own mail app.</p>
+          <p class="ct-lede">Use the form below, or grab my email address and write to me directly.</p>
           <div class="ct-reveal">
             <button class="ct-show" type="button" data-sfx>
               <span class="ct-show-ring" aria-hidden="true"></span>
@@ -63,7 +63,7 @@ export function showContact(page, { onDone } = {}) {
           </div>
           <div class="ct-done" hidden>
             <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1"/><path d="M15 27 l7 7 l15 -16" pathLength="1"/></svg>
-            <p>Thank you. Your message is on its way.</p>
+            <p>Thanks! Your message was sent.</p>
             <button class="ct-again" type="button" data-sfx>Write another</button>
           </div>
         </form>
