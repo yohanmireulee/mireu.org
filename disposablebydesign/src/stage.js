@@ -25,7 +25,7 @@ export function createStage(canvas, opts = {}) {
   // metal and glass pick up crisp gradients instead of reflecting bright walls everywhere
   const studioEnv = (() => {
     const s = new THREE.Scene();
-    const room = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), new THREE.MeshBasicMaterial({ color: 0x7a7e86, side: THREE.BackSide }));
+    const room = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), new THREE.MeshBasicMaterial({ color: 0x7d7d7d, side: THREE.BackSide }));
     s.add(room);
     const box = (w, h, x, y, z, ry, rx, k) => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide }));
@@ -148,7 +148,7 @@ export function createStage(canvas, opts = {}) {
         mt.side = THREE.DoubleSide;
         mt.userData.baseOpacity = mt.opacity;
         mt.userData.baseTransparent = mt.transparent;
-        if (mt.name && /glass|clear plastic|light lens/i.test(mt.name)) { mt.envMapIntensity = 0.75; mt.roughness = Math.min(mt.roughness, 0.08); }
+        if (mt.name && /glass|clear plastic|light lens/i.test(mt.name) && mt.name !== 'Back glass') { mt.envMapIntensity = 0.75; mt.roughness = Math.min(mt.roughness, 0.08); }
         if (mt.name === 'Cover glass' || mt.name === 'Display glass') mt.envMapIntensity = 0.22;   // keep the lit screens readable
         meshes.push(m);
       });
