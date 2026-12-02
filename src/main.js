@@ -29,30 +29,16 @@ startWater($("#water"));
 addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 40), { passive: true });
 
 function syncToggles() {
-  for (const [id, on] of [["#t-music", audio.music], ["#t-music-mini", audio.music], ["#t-ui", audio.ui]]) {
+  for (const [id, on] of [["#t-music", audio.music], ["#t-ui", audio.ui]]) {
     const b = $(id);
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", String(on));
   }
 }
 $("#t-music").addEventListener("click", () => { audio.setMusic(!audio.music); audio.play("toggle"); syncToggles(); });
-$("#t-music-mini").addEventListener("click", () => { audio.setMusic(!audio.music); audio.play("toggle"); syncToggles(); });
 $("#t-ui").addEventListener("click", () => { audio.setUi(!audio.ui); audio.play("toggle"); syncToggles(); });
 syncToggles();
 
-// Phones: the header only has room for the menu, the logo and a small music button, so the
-// two labelled sound switches move into the menu panel.
-{
-  const audioBox = $(".audio"), navRow = $("nav .container"), panel = $("#menu");
-  const phone = matchMedia("(max-width: 600px)");
-  const place = () => {
-    if (phone.matches) panel.prepend(audioBox);
-    else navRow.insertBefore(audioBox, $("#t-music-mini"));
-    audioBox.classList.toggle("in-menu", phone.matches);
-  };
-  phone.addEventListener("change", place);
-  place();
-}
 
 document.addEventListener("pointerover", (e) => {
   if (e.pointerType !== "mouse") return;
