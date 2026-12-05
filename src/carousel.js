@@ -225,6 +225,7 @@ export class Carousel {
       const mesh = new THREE.Mesh(this.geometry, mat);
       mesh.frustumCulled = false;
       mesh.visible = false;
+      mesh.userData.ready = false;
       this.scene.add(mesh);
       loadTexture(s.tile, aniso, C.textureSize).then((tex) => {
         if (this.disposed) return tex.dispose();
@@ -232,6 +233,7 @@ export class Carousel {
         mat.uniforms.uTextureSize.value.set(tex.image.width, tex.image.height);
         mat.userData.imageAspect = tex.image.width / tex.image.height;
         this.cover(mat);
+        mesh.userData.ready = true;
         mesh.visible = true;
         if (s.tileVideo) this.attachVideo(s.tileVideo, mat, tex);
       }).catch((e) => console.warn("Couldn't load", s.tile, e));
@@ -533,6 +535,10 @@ export class Carousel {
       const s = mod(i - tr.position + this.T / 2, this.T) - this.T / 2;
       const focused = i === ex.index;
       const fw = focused ? ew : sw, fh = focused ? eh : sh;
+      // The ring only has room for C.ringSlides tiles. With more projects than that, tiles more
+      // than half a ring away would wrap around and land on top of the near ones, so they are
+      // hidden; they reach that point directly behind the ring, where nothing can be seen.
+      m.visible = Math.abs(s) < C.ringSlides / 2 && m.userData.ready !== false;
       m.position.set(s * step + clamp(s, -1, 1) * grow, 0, 0);
       m.scale.set(fw + 2 * pad, fh + 2 * pad, 1);
       m.material.uniforms.uSlide.value.set(fw, fh);
