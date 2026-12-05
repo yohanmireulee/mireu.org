@@ -37,7 +37,7 @@ const AC = window.AudioContext || window.webkitAudioContext;
 const buffers = {};
 const decoded = {};
 const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-const decoder = OAC ? new OAC(1, 1, 22050) : null;
+const decoder = OAC ? new OAC(1, 1, 44100) : null;     // the files' own rate, so nothing is resampled twice
 for (const [name, [file]] of Object.entries(SFX)) {
   decoded[name] = fetch(`audio/${file}.wav`)
     .then((r) => r.arrayBuffer())
@@ -53,7 +53,7 @@ const SILENCE = "data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfA
 function createContext() {
   if (ctx || !AC) return;
   try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
-  ctx = new AC();
+  ctx = new AC({ latencyHint: "interactive" });
   sfxBus = ctx.createGain();
   sfxBus.connect(ctx.destination);
 }
@@ -83,8 +83,13 @@ for (const ev of ["click", "mouseup", "pointerup", "touchend", "keydown"]) {
   addEventListener(ev, wake, { capture: true, passive: true });
 }
 
+// A sound already played on the press (pointerdown) isn't played again when the click lands.
+const lastPlayed = {};
 export function play(name) {
-  if (!uiOn || !ctx || !primed) return;
+  if (!uiOn || !ctx || !primed || !SFX[name]) return;
+  const now = performance.now();
+  if (name !== "hover" && now - (lastPlayed[name] || 0) < 400) return;
+  lastPlayed[name] = now;
   const buf = buffers[name];
   // On the very first gesture the sounds are still decoding and the context is still starting;
   // play as soon as both are ready, unless that takes long enough to feel disconnected.
@@ -194,5 +199,5 @@ export const audio = {
   get music() { return musicOn; },
   get ui() { return uiOn; },
 };
-// Handy for checking from the browser console: mireuAudio.state
+// Handy for checking from the browser console: dbdAudio.state
 window.dbdAudio = { get state() { return { context: ctx?.state ?? "not created", loaded: Object.keys(buffers).length, music: musicOn, ui: uiOn, playing: current && !current.paused, volume: current?.volume }; } };

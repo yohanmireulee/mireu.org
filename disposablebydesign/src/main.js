@@ -64,6 +64,18 @@ function step(to) {
 dots.addEventListener('click', (e) => { const k = [...dots.children].indexOf(e.target); if (k >= 0) step(k); });
 arrowNext.addEventListener('click', () => step(deck.i + 1));
 arrowPrev.addEventListener('click', () => step(deck.i - 1));
+// A click only fires when the button comes back up, so a sound tied to it lands a beat late.
+// Sound on the press instead; the action still happens on the click.
+addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 || busy) return;
+  const t = e.target.closest?.('#next, #prev, #dots button, #t-music, #t-ui, a[href]');
+  if (!t) return;
+  if (t.id === 'next') { if (deck.i < deck.n - 1) audio.play('step'); else if (deck.after) audio.play('click'); }
+  else if (t.id === 'prev') { if (deck.i > 0) audio.play('back'); }
+  else if (t.closest('#dots')) { const k = [...dots.children].indexOf(t); if (k !== deck.i) audio.play(k > deck.i ? 'step' : 'back'); }
+  else if (t.id === 't-music' || t.id === 't-ui') { if (audio.ui) audio.play('toggle'); }
+  else audio.play('click');
+}, { capture: true, passive: true });
 
 // a scroll inside a panel that can still scroll belongs to the panel
 function scrollsInside(target, dy) {
