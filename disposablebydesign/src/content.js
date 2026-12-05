@@ -1,31 +1,31 @@
 // Every word on the site. *asterisks* become italics.
 
-export const HERO_DEK = `Five things you probably own, taken apart to show where each one was built to fail, and how little it would have taken to build it to last.`;
+export const HERO_DEK = `Five things you probably own, taken apart. Each was built to fail. None of them had to be.`;
 
 export const THESIS = `None of these things broke by accident. Each was designed so that the cheapest fix is a new one. Somebody made that call, and we can make them unmake it.`;
 
 export const ESSAY = [
   {
     label: 'Built to fail',
-    text: `In 1924 the world’s big lightbulb makers met in Geneva and agreed their bulbs lasted too long. They capped them at a thousand hours and fined any factory that did better. Nobody needs a cartel for that now. A bead of glue does the job, or a screw nobody sells a driver for, or a chip soldered where a socket used to be, or a washer tub *welded shut* at the factory. In 2020 Apple agreed to pay up to $500 million to settle claims that it quietly slowed down older iPhones.`,
+    text: `In 1924 the big lightbulb makers capped their bulbs at a thousand hours and fined anyone who beat it. Nobody needs a cartel now. Glue does the job, or a screw no one sells a driver for, or a washer tub *welded shut* at the factory.`,
   },
   {
     label: 'Who pays',
-    text: `You do, first. U.S. PIRG estimates the average household could save $330 a year by fixing its electronics instead of replacing them. Then everyone else does. In 2022 the world threw out 62 million metric tons of electronics, and less than a quarter of it was documented as recycled. Most of a gadget’s carbon is spent before you open the box: by Apple’s own count, 77 percent of a 2019 MacBook Air’s lifetime emissions came from making it. Keep every phone in Europe one extra year and you save more than 2 million metric tons of CO₂ a year. In the cobalt mines of the Congo, Amnesty International found children as young as seven at work. When a repair is priced out of reach, the replacement *starts at the mine.*`,
+    text: `You pay first, about $330 a year per household by U.S. PIRG’s estimate. Then everyone does. In 2022 the world threw out 62 million metric tons of electronics, and less than a quarter of it was documented as recycled. Every replacement *starts at the mine,* where Amnesty International found children as young as seven digging cobalt.`,
   },
   {
     label: 'What we should demand',
-    text: `Manufacturers say repair restrictions keep us safe and our data secure. In 2021 the Federal Trade Commission, unanimous and bipartisan, weighed those claims and found *scant evidence* for them. So ask for three things, from lawmakers and from the companies you buy from:`,
+    text: `Manufacturers say repair restrictions keep us safe. In 2021 the FTC, by a unanimous vote, found *scant evidence* for that. Ask for three things:`,
     asks: [
-      ['Open it with a screwdriver.', `Standard screws instead of glue, and a battery an adult can swap at the kitchen table. Europe’s battery law requires that for most portable devices starting in February 2027.`],
-      ['Sell the parts, the manual and the permission.', `Parts and repair guides for years after a model stops selling, and no software that rejects a working part. Oregon, Colorado and Washington have already banned that lock, called parts pairing.`],
-      ['Put a repair score on the price tag.', `France has printed a repairability score out of 10 next to the price since 2021. Once shoppers can see it, they use it, and companies start designing for it.`],
+      ['Open it with a screwdriver.', `Screws instead of glue, and a battery you can swap at home. Europe requires it for most portable devices from 2027.`],
+      ['Sell the parts, the manual and the permission.', `No software that rejects a working part. Oregon, Colorado and Washington have already banned it.`],
+      ['Put a repair score on the price tag.', `France has since 2021, and shoppers use it.`],
     ],
-    close: `More than a quarter of Americans now live in a state with an electronics right-to-repair law. The rest of us are one bill away. Ask your state legislators for one with a ban on parts pairing, and fix the next thing that breaks.`,
+    close: `More than a quarter of Americans now have a right-to-repair law. Ask your legislators for one, and fix the next thing that breaks.`,
   },
 ];
 
-export const INDEX_NOTE = `Pick one. Scroll, swipe or use the arrows, and it comes apart one piece at a time: what each piece costs you, and what the fix would be.`;
+export const INDEX_NOTE = `Pick one and take it apart, one piece at a time.`;
 
 export const ITEMS = [
   {
@@ -46,12 +46,6 @@ export const ITEMS = [
         fix: `Phillips or Torx, the heads every hardware store already stocks.`,
       },
       {
-        parts: ['Internal screws'],
-        title: 'Same head, different lengths',
-        cost: `Inside, screws that look identical come in different lengths. Put a long one in a short hole and it can punch into the logic board. Repair techs have a name for it, long-screw damage, and it would be easy to design out.`,
-        fix: `One length throughout, or holes that won’t take the wrong screw.`,
-      },
-      {
         parts: ['Cover glass', 'OLED display'],
         title: 'One crack, whole screen',
         cost: `The glass is laminated to the display, so cracking the cheapest layer means buying the most expensive one: $329 at Apple for an iPhone 18 Pro. Nearly every other repair starts by prying that screen off too, and iFixit found the frame around it can crack when you do.`,
@@ -68,18 +62,6 @@ export const ITEMS = [
         title: 'Parts that tell on you',
         cost: `Put in a screen that Apple hasn’t “verified and linked” to your particular phone and Settings brands it an *Unknown Part.* True Tone can stop working, and Apple warns the trade-in value may drop. It’s called parts pairing, and it gives the manufacturer a veto over a repair someone has already finished.`,
         fix: `Ban it. Oregon, Colorado and Washington already have.`,
-      },
-      {
-        parts: ['Logic board', 'A-series chip', 'NAND storage', 'Modem and radios'],
-        title: 'Everything, soldered',
-        cost: `Memory and storage are soldered to the board, so whatever you bought on day one is what you have at the end. These chips also carry a big share of the carbon it takes to build a phone, and every replacement phone means building them again.`,
-        fix: `Software updates for as long as the hardware works. Europe now requires at least five years after a model leaves the shelf.`,
-      },
-      {
-        parts: ['MagSafe coil and magnets', 'Back glass and camera plateau'],
-        title: 'Convenience, paid for by the battery',
-        cost: `Wireless charging loses some of its energy as heat, and heat ages a battery faster than almost anything else. Apple’s own guidance says temperatures above 95°F can permanently reduce capacity.`,
-        fix: `Charge slow and cool by default, and make the fast, hot option the one you opt into.`,
       },
       {
         parts: ['Aluminum unibody', 'Midframe and vapor chamber'],
@@ -105,16 +87,9 @@ export const ITEMS = [
     facts: [['Parts', '25'], ['Upgradeable after purchase', 'Nothing'], ['Last new macOS', 'Sonoma, 2023']],
     stations: [
       {
-        parts: ['Pentalobe screws'],
-        detail: 'pentalobe',
-        title: 'The same lock, again',
-        cost: `Ten of them hold the bottom on. Past them, the inside is surprisingly tidy, so the screw head is the main thing standing between an owner and a twenty-minute battery swap.`,
-        fix: `Standard screws. The bottom of a laptop doesn’t need its own key.`,
-      },
-      {
         parts: ['Battery', 'Battery adhesive'],
         title: 'Proof it can be done',
-        cost: `The battery is held by four screws and stretch-release strips that let go when you pull them, the same idea as a removable picture hook. It shows Apple knows how. In 2023 it raised its own price for the job to *$159* anyway.`,
+        cost: `Past ten pentalobe screws on the bottom, the battery is held by four screws and stretch-release strips that let go when you pull them, the same idea as a removable picture hook. It shows Apple knows how. In 2023 it raised its own price for the job to *$159* anyway.`,
         fix: `Make this the minimum for every laptop, with the battery sold to anyone who wants to do it themselves.`,
       },
       {
@@ -134,18 +109,6 @@ export const ITEMS = [
         title: 'Pick once, keep forever',
         cost: `The memory you choose at checkout is the memory the computer dies with, and the base model shipped with 8 GB. Most of these laptops won’t be retired because something broke. They’ll be retired because they ran out of room and couldn’t be given more.`,
         fix: `Memory in a slot. If it has to be soldered for speed, sell every model with enough to last.`,
-      },
-      {
-        parts: ['Touch ID sensor'],
-        title: 'A sensor that answers to one chip',
-        cost: `The fingerprint reader is its own small part, which sounds easy to replace. But it’s paired to the T2 chip, and a new sensor won’t work until Apple’s software introduces the two.`,
-        fix: `Give independent shops the same pairing software Apple’s technicians use.`,
-      },
-      {
-        parts: ['Display lid', 'LCD panel and backlight', 'Display glass and bezel', 'Display cables', 'FaceTime camera', 'Hinges'],
-        title: 'Screen, lid and hinges, sold together',
-        cost: `Crack the screen and the repair is the whole lid: panel, glass, hinges, cables and camera in one assembly. The cheap, fragile parts only come attached to the expensive one.`,
-        fix: `Sell the panel and the cables on their own.`,
       },
       {
         parts: ['USB-C port board', 'Headphone jack board', 'Fan', 'Left speaker', 'Right speaker'],
@@ -171,18 +134,6 @@ export const ITEMS = [
     facts: [['Parts', '29'], ['Tub halves', '2, welded into 1'], ['Bearing and seal kit', 'under $70']],
     stations: [
       {
-        parts: ['Door boot'],
-        title: 'Replaceable, because it’s cheap',
-        cost: `Two clamps and an afternoon. The parts that get this kind of access tend to be the ones that cost almost nothing.`,
-        fix: `Give the expensive parts the same two clamps.`,
-      },
-      {
-        parts: ['Concrete counterweights'],
-        title: 'Ballast for the landfill',
-        cost: `Dead weight, shipped across an ocean and almost never recovered. It’s a good measure of how little of this machine was meant to come back.`,
-        fix: `Weights that unbolt, so the steel around them can be recycled.`,
-      },
-      {
         parts: ['Outer tub (welded shut)'],
         title: 'The weld',
         cost: `Everything that wears out is sealed inside. When the bearings go, the only part you can buy is a whole new tub-and-drum assembly, which usually costs more than the old machine is worth. Older washers had tubs that bolted apart. This one was built to be *scrapped.*`,
@@ -193,12 +144,6 @@ export const ITEMS = [
         title: 'A $65 part in a $500 box',
         cost: `The seal ages, water gets in, the bearings start to roar. On a washer you can open, that’s a kit under $70 and a Saturday. Welded into the tub, the same wear means buying *the whole tub.*`,
         fix: `Sell the bearings as a part, and build a tub that lets you reach them.`,
-      },
-      {
-        parts: ['Drum spider and shaft'],
-        title: 'Corrosion you can’t see',
-        cost: `The aluminum spider corrodes in hot, soapy water where it meets the steel shaft. Sealed inside, the first warning is the noise, and by then the tub is scrap.`,
-        fix: `A coated spider, bolted to the drum so it can be replaced.`,
       },
       {
         parts: ['Motor stator', 'Motor rotor'],
@@ -248,28 +193,10 @@ export const ITEMS = [
         fix: `A warranty as long as the advertising.`,
       },
       {
-        parts: ['Evaporator and defrost heater'],
-        title: 'Cold, hot, cold, leak',
-        cost: `Thousands of freeze-and-defrost cycles can open pinhole leaks. A hole in the evaporator is a hole in the sealed system, with the same bill.`,
-        fix: `Heavier tubing where the cycling is worst, and an evaporator that unbolts.`,
-      },
-      {
-        parts: ['In-door ice maker'],
-        title: 'The hardest way to make ice',
-        cost: `A motor, a heater, a valve and an auger, riding in a door people slam. Samsung, which put the same idea in its own doors, issued service bulletin after service bulletin, and owners sued over leaks and freeze-ups. Repairs run $100 to $500, all to make *frozen tap water.*`,
-        fix: `An ice maker that slides out as one unit.`,
-      },
-      {
         parts: ['Water filter'],
         title: 'Built to be bought',
         cost: `The easiest part in the whole fridge to replace is the one you’re expected to buy every six months.`,
-        fix: `Give the compressor the same thirty-second swap.`,
-      },
-      {
-        parts: ['Left French door', 'Right French door', 'Glass shelves', 'Crisper drawers'],
-        title: 'They know how',
-        cost: `Doors, shelves and drawers are all designed for you to replace. The easy access stops right where the expensive parts begin.`,
-        fix: `Europe requires seven years of spare parts for refrigerators. American buyers should get the same promise.`,
+        fix: `Give the compressor the same easy access, and keep parts in stock for seven years, as Europe already requires.`,
       },
     ],
     economics: {
@@ -313,24 +240,6 @@ export const ITEMS = [
         fix: `Foam that comes out, or a pack that doesn’t need it.`,
       },
       {
-        parts: ['Glass roof and windows'],
-        title: 'One piece of sky',
-        cost: `A branch or a hailstone means replacing the whole panel, one of the largest pieces of glass in any car.`,
-        fix: `Panels sized to be replaced, not just admired.`,
-      },
-      {
-        parts: ['Front left wheel and tire', 'Front right wheel and tire', 'Rear left wheel and tire', 'Rear right wheel and tire'],
-        title: 'Heavier, so it sheds more',
-        cost: `Weight and instant torque wear tires faster, and the rubber doesn’t disappear. Emissions Analytics measured tire-wear particles at about 1,850 times the particle mass coming out of a modern tailpipe, and heavier cars shed more.`,
-        fix: `Lighter cars. A smaller pack that lasts beats a bigger one that gets scrapped.`,
-      },
-      {
-        parts: ['Heat pump and Octovalve'],
-        title: 'Clever, and all in one',
-        cost: `One valve block runs the whole thermal system. When everything runs through one assembly, a single failure turns into a *whole-system* repair.`,
-        fix: `Valves and pumps that can be replaced one at a time.`,
-      },
-      {
         parts: ['Front drive unit', 'Rear drive unit'],
         title: 'Repaired, then switched off',
         cost: `The motors are built to outlast the car. In 2020 Tesla “permanently disabled” fast charging on salvage-title cars, including ones that had been properly repaired, and only offered a way back two years later.`,
@@ -353,12 +262,10 @@ export const WORKS_CITED = [
   `“Colorado Adds Electronics to Right to Repair Protections.” <em>iFixit,</em> 28 May 2024.`,
   `Oregon State Legislature. <em>Senate Bill 1596,</em> 2024 Regular Session.`,
   `European Parliament and Council of the European Union. Regulation (EU) 2023/1542 Concerning Batteries and Waste Batteries. <em>Official Journal of the European Union,</em> 28 July 2023.`,
-  `European Commission. “New EU Rules for Durable, Energy-Efficient and Repairable Smartphones and Tablets Start Applying.” <em>European Commission,</em> 20 June 2025.`,
   `European Commission. “Questions and Answers on Ecodesign Measures for Household Appliances.” <em>European Commission,</em> 1 Oct. 2019.`,
   `Ministère de la Transition écologique. “Indice de réparabilité” and “Indice de durabilité.” <em>ecologie.gouv.fr.</em> Accessed 26 Nov. 2026.`,
   `Amnesty International. <em>“This Is What We Die For”: Human Rights Abuses in the Democratic Republic of the Congo Power the Global Trade in Cobalt.</em> Amnesty International, 2016.`,
   `“Apple Increased the Price of iPhone 18 Pro Battery Repairs.” <em>Tom’s Guide,</em> 2026.`,
-  `Apple. “Batteries: Maximizing Performance.” <em>Apple,</em> www.apple.com/batteries/maximizing-performance. Accessed 25 Nov. 2026.`,
   `Baldé, Cornelis P., et al. <em>The Global E-waste Monitor 2024.</em> International Telecommunication Union and UNITAR, 2024.`,
   `Carey, Nick, et al. “Scratched EV Battery? Your Insurer May Have to Junk the Whole Car.” <em>Reuters,</em> 20 Mar. 2023.`,
   `“Front Load Washer Tub Bearing and Seal Kit.” <em>eBay,</em> listing 321306015693. Accessed 25 Nov. 2026.`,
@@ -376,27 +283,21 @@ export const WORKS_CITED = [
   `Apple. “Mac Repair and Service.” <em>Apple Support,</em> support.apple.com/100170. Accessed 1 Dec. 2026.`,
   `“Apple Now Charging More for Out-of-Warranty Battery Replacements on iPhones, iPads and Macs.” <em>MacRumors,</em> 1 Mar. 2023.`,
   `iFixit. “MacBook Air 13-Inch Retina 2018 Teardown.” <em>iFixit,</em> Nov. 2018.`,
-  `Apple. <em>Product Environmental Report: 13-inch MacBook Air with Retina Display.</em> Apple, July 2019.`,
   `Apple. <em>Product Environmental Report: iPhone 14 Pro.</em> Apple, Sept. 2022.`,
   `Apple. “About Genuine iPhone Displays.” <em>Apple Support,</em> support.apple.com/103256. Accessed 1 Dec. 2026.`,
-  `“Apple Agrees to Pay Up to $500 Million to Settle Class Action Lawsuit Over ‘Secretly Throttling’ Older iPhones.” <em>MacRumors,</em> 2 Mar. 2020.`,
   `“Faulty MacBook Butterfly Keyboards Cost Apple $50 Million in Lawsuit Settlement.” <em>MacRumors,</em> 19 July 2022.`,
   `“macOS Sequoia and iPadOS 18 Drop Support for These Macs and iPads.” <em>MacRumors,</em> 10 June 2024.`,
   `“Out-of-Warranty iPhone 18 Pro Batteries Are More Expensive to Replace.” <em>9to5Mac,</em> 17 Sept. 2026.`,
   `“iFixit Tears Down iPhone 18 Pro, Explores Variable Aperture, Finds Concerning Repair Issue.” <em>9to5Mac,</em> 20 Sept. 2026.`,
-  `European Environmental Bureau. <em>Coolproducts Don’t Cost the Earth.</em> EEB, Sept. 2019.`,
   `German Environment Agency. “Lifetime of Electrical Appliances Becoming Shorter and Shorter.” <em>Umweltbundesamt,</em> 15 Feb. 2016.`,
   `“Repair or Replace: What to Do When Common Appliance Faults Happen.” <em>Which?,</em> 2021.`,
   `“Sealed Drum Washing Machines.” <em>Whitegoods Help.</em> Accessed 1 Dec. 2026.`,
   `“LG Electronics Agrees to Settle Fridge-Breakdown Class Suits.” <em>Bloomberg Law,</em> 17 Aug. 2020.`,
-  `“Looking for Updates on the Samsung Ice Maker Lawsuit? Here’s Everything We Know.” <em>ClassAction.org,</em> 29 July 2024.`,
   `U.S. Environmental Protection Agency. <em>RAD Program: Guidance Document for Foam Recovery from Appliance Disposal.</em> EPA, Nov. 2024.`,
   `“Study on Tesla Model Y Finds Mega Casting Can Lower Repair Costs.” <em>Repairer Driven News,</em> 18 Sept. 2025.`,
   `“Tesla’s 4680 Structural Battery Pack Teardown: Zero Repairability Reported.” <em>InsideEVs,</em> 12 July 2022.`,
   `“Tesla’s Cybercab Fixes a Big Repairability Problem With Its Structural Batteries.” <em>InsideEVs,</em> 2026.`,
   `“Tesla Disables Supercharging on Salvaged Vehicles.” <em>Electrek,</em> 12 Feb. 2020.`,
-  `“Gaining Traction, Losing Tread: Pollution from Tire Wear Now 1,850 Times Worse Than Exhaust Emissions.” <em>Emissions Analytics,</em> 2022.`,
   `“How Much Does a Tesla Battery Replacement Cost?” <em>Recurrent.</em> Accessed 1 Dec. 2026.`,
   `“Apple Has Special Tool to Recover Data From 2016 MacBook Pro.” <em>9to5Mac,</em> 24 Nov. 2016.`,
-  `iFixit. “MacBook Air 13-Inch Retina Display 2019 Touch ID Sensor Replacement.” <em>iFixit.</em> Accessed 1 Dec. 2026.`,
 ];

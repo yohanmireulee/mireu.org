@@ -43,9 +43,12 @@ function paintNav() {
   [...dots.children].forEach((d, k) => d.classList.toggle('on', k === deck.i));
   arrowPrev.classList.toggle('off', deck.i === 0);
   const last = deck.i === deck.n - 1;
+  const first = deck.i === 0 && deck.n > 1;      // on the opening step the arrow says how to move on
   arrowNext.classList.toggle('off', last && !deck.after);
   arrowNext.classList.toggle('wide', last && !!deck.after);
-  $('.nx-label', arrowNext).textContent = last && deck.after ? deck.after.label : '';
+  arrowNext.classList.toggle('hint', first);
+  $('.nx-label', arrowNext).textContent = last && deck.after ? deck.after.label
+    : first ? (matchMedia('(pointer: coarse)').matches ? 'Swipe up' : 'Scroll') : '';
 }
 function step(to) {
   if (to < 0 || busy) return;
@@ -253,16 +256,9 @@ async function essayPage() {
       <p class="foot"><a href="https://mireu.org/" class="back">← mireu.org</a><span>Disposable by Design · Yohan Mireu Lee · 2026</span></p>
     </div></section>`;
   wireLinks(view);
-  stage.visible = 1;
-  stage.zoom = 1.6;
-  stage.offset = mobile() ? [0, 0.22] : [0.28, 0.03];
-  await stage.show('models/iphone.glb', { pitch: 0.55, spin: 0.16, ex: 1.25, yaw: 0.6 });
-  stage.explode = 0.9; stage.jump();
+  stage.visible = 0;                     // the essay is type over water; the objects wait for their own pages
   const show = slides(view);
-  setDeck(view.querySelectorAll('.slide').length, (i) => {
-    show(i);
-    stage.visible = i === 0 ? 1 : 0;
-  });
+  setDeck(view.querySelectorAll('.slide').length, (i) => show(i));
 }
 
 // ------------------------------------------------------------------ an object

@@ -89,6 +89,10 @@ body.ready .stepper { opacity: 1; }
 #next:hover svg { transform: translateY(2px); }
 #prev.off, #next.off { opacity: 0.25; pointer-events: none; }
 #next.wide { padding: 0 1.1rem; }
+#next.hint { padding: 0 1.1rem; }
+#next.hint svg { animation: nudge 1.8s var(--ease) infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { #next.hint svg { animation: none; } }
 #next.wide svg, #next.wide:hover svg { transform: rotate(-90deg); }
 .nx-label { font: 500 0.64rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
 .nx-label:empty { display: none; }
@@ -212,6 +216,7 @@ body.ready #dock { opacity: 1; translate: 0 0; }
   .tog span { display: none; }
   .top-r { gap: 0.9rem; }
   .slide { align-items: flex-end; padding: 5rem var(--edge) 8.2rem; }
+  body[data-view="essay"] .slide { align-items: center; }       /* no object above the text on the essay */
   .thesis .panel, .chapter .panel, .index .panel, .cited .panel { margin-left: 0; }
   .hero-title { font-size: clamp(3rem, 15vw, 6rem); }
   .thesis, .chapter, .index, .cited { align-items: center; }
