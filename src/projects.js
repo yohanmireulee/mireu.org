@@ -1,5 +1,81 @@
 export const projects = [
   {
+    "slug": "timeline",
+    "title": "Timeline Pro and Sidekick",
+    "blurb": "A day planner for the iPhone Duo, and a desk screen to go with it",
+    "course": "DESN 263 App Design and DESN 395 Senior Capstone",
+    "paras": [
+      "Timeline Pro is a day planner I designed for the iPhone Duo in App Design, and the Timeline Sidekick is a desk screen I built to go with it for my senior capstone. I keep the big stuff in Calendar and my tasks in Reminders, but neither one tells me how long anything takes. Ten tasks could be an hour or an all-nighter, and a list doesn't tell you which. In Timeline Pro every task is a block, and the size of the block is how long it takes, so you can see how packed your day is before you read a single word.",
+      "You only type when you make a task. After that it's all dragging blocks out of the Task Bin, where the stuff you do every week lives, and anything you don't get to goes into the Carryover bin for tomorrow. Blocks snap into place or bounce back if they don't fit, the editing tools stay hidden until you tap Edit, and a red line marks the current time with everything before it faded out. It reads your Calendar and Reminders but never writes to them, and there's no account or cloud behind any of it. Before designing anything I talked to a few people about how they plan their day, and the Live Notification on the Lock Screen, Magnetic Linking and the Carryover bin all came out of those conversations.",
+      "I started out designing for the regular iPhone. Then the iPhone Duo came out mid-semester, so I preordered one and moved the whole design over. The Duo has four ways to hold it, so the app has four layouts: closed for a quick check on the cover screen, open for planning, sideways with the month on one screen and the day on the other, and tent mode, which sits on your desk and only shows the next few hours. The first Duo version meant rebuilding all 33 iPhone screens for every pose, 114 screens in all. Thankfully most of that was copy, paste and adjust. Everything was built in Figma on top of Apple's iOS 27 kit, with variables so dark mode is the same design with one setting flipped.",
+      "The catch is that Timeline Pro lives on my phone. Every time I check what's next I unlock my phone, and five minutes later I'm watching YouTube Shorts. So for my capstone I built a screen that keeps my day on my desk, kind of like tent mode but all day long. The Sidekick is a 14.5 inch touchscreen at 2560 by 720, run by a Raspberry Pi 5 that syncs with my iPhone over Bluetooth, with no server and no account, and the whole thing runs off one USB-C cable. Since the screen is so long and thin, time runs sideways like a ruler. It shows about five hours around right now, so even a 30-minute block has room for a title, and the scroll bar along the bottom doubles as a map of the whole day. If you swipe ahead, it slides back to now after 15 seconds. It uses Inter instead of SF Pro, since Apple's license only allows SF Pro on Apple devices.",
+      "Before the final design I printed a simpler version in brass PLA on my Bambu Lab H2D, so I could test the screen, the electronics and the software on my desk. The final design is oiled walnut and brass with a cork base. The screen tilts back on a tension hinge, and everything inside is held together with real screws, threaded inserts and standoffs, so it could actually be built. There are no vents either, since the Pi barely breaks a sweat running a calendar. I modeled and rendered the whole thing in Blender. Drag the model on this page to look around, or use the Explode slider to take it apart."
+    ],
+    "software": [
+      "Figma",
+      "FigJam",
+      "Blender",
+      "Bambu Studio"
+    ],
+    "tileVideo": "assets/tiles/timeline.mp4",
+    "videos": [
+      {
+        "label": "Timeline Pro walkthrough",
+        "src": "walkthrough.mp4",
+        "poster": "walkthrough.webp",
+        "w": 1920,
+        "h": 1080
+      },
+      {
+        "label": "Sidekick showcase",
+        "src": "sidekick.mp4",
+        "poster": "sidekick.webp",
+        "w": 1920,
+        "h": 1080
+      }
+    ],
+    "rows": [
+      [
+        1
+      ],
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        12,
+        13
+      ]
+    ],
+    "view": {
+      "model": "sidekick.glb",
+      "yaw": -32,
+      "pitch": 16,
+      "zoom": 1,
+      "explode": true,
+      "explodeScale": 0.6,
+      "exposure": 1
+    }
+  },
+  {
     "slug": "disposable-by-design",
     "title": "Disposable by Design",
     "blurb": "A 3D visual essay about things built not to be fixed",
@@ -39,8 +115,58 @@ export const projects = [
     }
   },
   {
+    "slug": "kessler",
+    "title": "Kessler",
+    "blurb": "An arcade game about cleaning up Earth's orbit",
+    "course": "DESN 172 Game Design",
+    "paras": [
+      "The final project for Game Design was a 2D digital game about a contemporary issue, and I picked space junk. In 1978, NASA scientists Donald Kessler and Burton Cour-Palais warned that once low Earth orbit gets crowded enough, one collision scatters debris that causes more collisions, until some orbits become too dangerous to use. That chain reaction is now called the Kessler syndrome, and with over 4,000 satellites launched in 2025 alone, it's not really hypothetical anymore.",
+      "In Kessler you're a contractor hired to clean up orbit. You steer a small ship with the mouse, thrust with the spacebar, and hold left click to fire a laser. There are three ways to get rid of junk: burn it with the laser, shove it past the orange outer ring with your engine flame, or push it down into Earth so it burns up in the atmosphere. Every piece pays, and you finish a contract by hitting the level's cash target. The problem is everything else up there. Damaging a working satellite costs you money, and touching the International Space Station in any way ends the mission on the spot. There are five levels, and each one adds more junk and more satellites.",
+      "Everything starts out on rails, riding a fixed circular orbit until something knocks it loose. From then on real gravity takes over, so a careless shove can send a piece spiraling into the atmosphere or straight into the ISS. When two pieces hit each other hard enough they break into smaller shards, which is basically the Kessler effect on a small scale. If you get sloppy, the mess grows faster than you can clean it up. My first version fit the whole map on one screen and it felt claustrophobic, so I made the map a lot bigger, with a camera that follows the ship and a minimap in the corner. Playtesting also showed that most losses came from junk hitting the ISS a second after it got knocked loose, so I cleared a lane around the station's orbit, added a red warning ring when something is headed for it, and gave loose debris a little drag so it settles down instead of flying forever.",
+      "I wrote the game design document and flowchart in Figma and drew every sprite in Illustrator, then exported them as PNGs. The engine flame and the laser are drawn in code so they can flicker and pulse. The game itself is written in p5.js. The music and sound effects come from open license libraries and are credited in the game, and the typeface is Jost. Click the orbit on this page to play it. It's made for a computer with a mouse and keyboard."
+    ],
+    "software": [
+      "p5.js",
+      "Adobe Illustrator",
+      "Figma"
+    ],
+    "tileVideo": "assets/tiles/kessler.mp4",
+    "book": {
+      "label": "Game design document",
+      "pages": 8,
+      "size": [
+        920,
+        1300
+      ]
+    },
+    "rows": [
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "view": {
+      "game": "kessler/"
+    }
+  },
+  {
     "slug": "museum-exhibition",
-    "title": "Museum Exhibition",
+    "title": "Shin-Bijutsukai Exhibition",
     "blurb": "A gallery room for vintage Japanese garden art",
     "course": "DESN 370 Entrepreneurship For Designers",
     "paras": [
@@ -78,6 +204,113 @@ export const projects = [
       "cutaway": true,
       "ground": false,
       "exposure": 1.05
+    }
+  },
+  {
+    "slug": "animal-crossing",
+    "title": "3D Animal Crossing Scene",
+    "blurb": "My family as Animal Crossing frogs",
+    "course": "3D Modeling - Project 3",
+    "paras": [
+      "Tasked with creating original characters and compositing those characters into an existing image, my wife insisted that I create a frog family in the style of the video game \"Animal Crossing: New Horizons,\" her favorite Nintendo Switch game. The frog family is supposed to represent our family, which consists of my wife, my puppy, and myself. The frog theme is a running joke derived from a Korean folk story my mother used to tell me when I misbehaved as a child, \"The Green Frog\" or \"Opposite Frog.\" This was a story about a frog son who always did the exact opposite of what the mother frog instructed.",
+      "Anyways, the background scene is an actual screenshot from the Animal Crossing video game. I modeled the characters and textured them using a Blender extension called PaintSystem. Funny side note, the most complex model is the backpack, which isn't even visible from the render angle. This project was meant to teach us about compositing and rendering in greater depth, and I learned quite a lot about lighting, shadows, focal length, and color temperature. This is highly relevant to my future career skillset as these are essential to knowing how to render designs realistically in context."
+    ],
+    "software": [
+      "Blender 4.5",
+      "Adobe Photoshop"
+    ],
+    "rows": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ],
+    "view": {
+      "model": "frogs.glb",
+      "yaw": 78,
+      "pitch": 6,
+      "zoom": 1
+    }
+  },
+  {
+    "slug": "dog-scene",
+    "title": "3D Dog Scene",
+    "blurb": "A Blender dachshund named after my poodle",
+    "course": "3D Modeling - Project 2",
+    "paras": [
+      "The second project of my 3D Modeling class was a follow-along exercise in which the class models a Paw Patrol dog. Some of us decided to get a bit more creative and model an original dog, which Professor Voldman encouraged. I modeled a dachshund, and named him \"Beanie\" after my own puppy at home. This was the first project in which I abstained from leveraging my prior experience in NURBS-based CAD (Onshape/Fusion), which is more of an engineering tool, in favor of mesh-based CAD (Blender), which is a tool more commonly used for animation and digital design. The modeling process is completely different, with NURBS-based CAD relying on dimensional drawings and mesh-based CAD being more akin to sculpting. This project gave me insight into the inner-workings of Blender, with a more detailed foray into the lighting aspect of 3D rendering."
+    ],
+    "software": [
+      "Blender 4.5"
+    ],
+    "rows": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ],
+    "view": {
+      "model": "dog.glb",
+      "yaw": 35,
+      "pitch": 8,
+      "zoom": 1
+    }
+  },
+  {
+    "slug": "kitchen-scene",
+    "title": "3D Kitchen Scene",
+    "blurb": "A kettle, teacup and laptop, modeled from scratch",
+    "course": "3D Modeling - Project 1",
+    "paras": [
+      "Tasked with designing a kettle and two other objects of our choice, I leveraged my prior experience with NURBS-based CAD software to model the kettle, a teacup, and a laptop. I then took it a step further and modeled all the background assets as well, creating a detailed kitchen counter complete with cabinets, drawers, tile backsplash, and an outlet. Fun fact, you can actually see me designing this scene on the laptop screen! I took a screenshot of Onshape after I finished the modeling phase and composited the screenshot into the laptop within Blender. This project was by far the most time consuming of any class this semester, but I think it was well worth the effort. I hope you agree!"
+    ],
+    "software": [
+      "PTC Onshape",
+      "Blender 4.5"
+    ],
+    "rows": [
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6
+      ]
+    ],
+    "view": {
+      "model": "kitchen.glb",
+      "yaw": 12,
+      "pitch": 14,
+      "zoom": 1,
+      "ground": false,
+      "target": [
+        0,
+        0.18,
+        0
+      ]
     }
   },
   {
@@ -129,26 +362,87 @@ export const projects = [
     }
   },
   {
-    "slug": "kessler",
-    "title": "Kessler",
-    "blurb": "An arcade game about cleaning up Earth's orbit",
-    "course": "DESN 172 Game Design",
+    "slug": "air-towel",
+    "title": "Air Towel",
+    "blurb": "A handheld dryer that replaces the bath towel",
+    "course": "DESN 370 Entrepreneurship For Designers",
     "paras": [
-      "The final project for Game Design was a 2D digital game about a contemporary issue, and I picked space junk. In 1978, NASA scientists Donald Kessler and Burton Cour-Palais warned that once low Earth orbit gets crowded enough, one collision scatters debris that causes more collisions, until some orbits become too dangerous to use. That chain reaction is now called the Kessler syndrome, and with over 4,000 satellites launched in 2025 alone, it's not really hypothetical anymore.",
-      "In Kessler you're a contractor hired to clean up orbit. You steer a small ship with the mouse, thrust with the spacebar, and hold left click to fire a laser. There are three ways to get rid of junk: burn it with the laser, shove it past the orange outer ring with your engine flame, or push it down into Earth so it burns up in the atmosphere. Every piece pays, and you finish a contract by hitting the level's cash target. The problem is everything else up there. Damaging a working satellite costs you money, and touching the International Space Station in any way ends the mission on the spot. There are five levels, and each one adds more junk and more satellites.",
-      "Everything starts out on rails, riding a fixed circular orbit until something knocks it loose. From then on real gravity takes over, so a careless shove can send a piece spiraling into the atmosphere or straight into the ISS. When two pieces hit each other hard enough they break into smaller shards, which is basically the Kessler effect on a small scale. If you get sloppy, the mess grows faster than you can clean it up. My first version fit the whole map on one screen and it felt claustrophobic, so I made the map a lot bigger, with a camera that follows the ship and a minimap in the corner. Playtesting also showed that most losses came from junk hitting the ISS a second after it got knocked loose, so I cleared a lane around the station's orbit, added a red warning ring when something is headed for it, and gave loose debris a little drag so it settles down instead of flying forever.",
-      "I wrote the game design document and flowchart in Figma and drew every sprite in Illustrator, then exported them as PNGs. The engine flame and the laser are drawn in code so they can flicker and pulse. The game itself is written in p5.js. The music and sound effects come from open license libraries and are credited in the game, and the typeface is Jost. Click the orbit on this page to play it. It's made for a computer with a mouse and keyboard."
+      "The Air Towel is a handheld device that dries you off after a shower with a thin blade of fast-moving air instead of a towel. Bath towels sit damp in a warm bathroom and grow bacteria within days, and rubbing your skin with one is rougher on it than most people think. The Air Towel never touches you, and it cuts down on the towel laundry a household runs every week.",
+      "The class was about taking a product from idea to pitch, so I treated it like a real hardware startup: market sizing, a bill of materials, cost of goods, a stage-gate plan and a technical whitepaper, ending in a pitch deck. The engineering side is where I had the most fun. A single motor can't push enough air through a 1 mm slit, so the design stacks three small high-speed motors in series with stator vanes between them. The blade and vane counts are prime numbers (11 and 13) so it hums instead of whistling. A tapered \"coat-hanger\" plenum spreads the air evenly across the 5-inch nozzle, and the power electronics live in a separate spine along the back, away from the air path.",
+      "I modeled the full assembly in PTC Onshape, including the motors, heater, filter, buttons, screen, magnetic wall mount and the safety plug on the cord, then textured and rendered it in Blender. I also made a cut-in-half version to show how everything fits inside."
     ],
     "software": [
-      "p5.js",
-      "Adobe Illustrator",
-      "Figma"
+      "PTC Onshape",
+      "Blender",
+      "Pixelmator Pro",
+      "Google Slides"
     ],
-    "tileVideo": "assets/tiles/kessler.mp4",
-    "book": {"label":"Game design document","pages":8,"size":[920,1300]},
-    "rows": [[1], [2, 3], [4, 5], [6, 7], [8, 9]],
+    "rows": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
     "view": {
-      "game": "kessler/"
+      "model": "airtowel.glb",
+      "yaw": 28,
+      "pitch": 8,
+      "zoom": 1,
+      "explode": true,
+      "explodeScale": 1.6,
+      "exposure": 1.05
+    }
+  },
+  {
+    "slug": "schrodingers-american",
+    "title": "Schrödinger's American",
+    "blurb": "A case-file booklet on growing up undocumented",
+    "course": "DESN 245 Typography II",
+    "paras": [
+      "The brief asked for a booklet and a poster built around at least three texts with different perspectives on one topic. I chose growing up undocumented in the United States, and instead of collecting other people's writing, I wrote all of it myself: a poem called \"Original Sin,\" a personal essay called \"The Price of Home\" about enlisting in the Army as a 68W combat medic to earn my citizenship, and \"The Sins of Our Fathers,\" a debate-style essay that argues both sides like a courtroom. I didn't think it was right to borrow someone else's words when I had lived it.",
+      "The whole booklet is designed to look and feel like a USCIS case file. When I was younger I couldn't afford a lawyer, so I filled out hundreds of pages of that paperwork myself, and I wanted the design to feel just as cold and bureaucratic. Article titles are set in Nitti Typewriter for the government-document tone. Body copy is Freight Text, a serif that keeps the heavier arguments grounded. Headers and captions use Interstate, which is based on the lettering on U.S. highway signs, since the whole topic is about crossing borders. Inside, I included my Army service portrait from 2017 in a collage cut-out style inspired by Carin Goldberg's cover for \"Kafka's Last Trial.\"",
+      "The poster, also titled \"Original Sin,\" is a hand drawn illustration of a hand reaching for an apple, after Hugo van der Goes's The Fall of Man.",
+      "I didn't want a generic mockup, so I modeled the booklet cover in PTC Onshape and 3D printed it. Beige PLA gives it the look of a manila folder, black PLA forms the lettering and a cat made of stars and stripes on the front, and neodymium magnets snap it shut. A normal printed hinge would pinch and wear out the spine, so I designed a dual-pivot hinge and sewed the pages directly into it. I then rendered all of the deliverables in Blender."
+    ],
+    "software": [
+      "Adobe InDesign",
+      "Adobe Photoshop",
+      "PTC Onshape",
+      "Blender"
+    ],
+    "book": {
+      "label": "The case-file booklet",
+      "pages": 16,
+      "size": [
+        1144,
+        1463
+      ]
+    },
+    "rows": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        5
+      ]
+    ],
+    "view": {
+      "model": "schrodinger.glb",
+      "yaw": 0,
+      "pitch": 62,
+      "zoom": 1,
+      "explode": true,
+      "explodeScale": 2.2
     }
   },
   {
@@ -208,7 +502,27 @@ export const projects = [
       "PTC Onshape",
       "Blender"
     ],
-    "rows": [[1, 2, 3], [5, 6, 7], [8, 9, 10], [4, 11]],
+    "rows": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        10
+      ],
+      [
+        4,
+        11
+      ]
+    ],
     "view": {
       "model": "shelter.glb",
       "yaw": 32,
@@ -222,182 +536,6 @@ export const projects = [
         -0.08,
         0
       ]
-    }
-  },
-  {
-    "slug": "animal-crossing",
-    "title": "3D Animal Crossing Scene",
-    "blurb": "My family as Animal Crossing frogs",
-    "course": "3D Modeling - Project 3",
-    "paras": [
-      "Tasked with creating original characters and compositing those characters into an existing image, my wife insisted that I create a frog family in the style of the video game \"Animal Crossing: New Horizons,\" her favorite Nintendo Switch game. The frog family is supposed to represent our family, which consists of my wife, my puppy, and myself. The frog theme is a running joke derived from a Korean folk story my mother used to tell me when I misbehaved as a child, \"The Green Frog\" or \"Opposite Frog.\" This was a story about a frog son who always did the exact opposite of what the mother frog instructed.",
-      "Anyways, the background scene is an actual screenshot from the Animal Crossing video game. I modeled the characters and textured them using a Blender extension called PaintSystem. Funny side note, the most complex model is the backpack, which isn't even visible from the render angle. This project was meant to teach us about compositing and rendering in greater depth, and I learned quite a lot about lighting, shadows, focal length, and color temperature. This is highly relevant to my future career skillset as these are essential to knowing how to render designs realistically in context."
-    ],
-    "software": [
-      "Blender 4.5",
-      "Adobe Photoshop"
-    ],
-    "rows": [
-      [
-        1
-      ],
-      [
-        2
-      ],
-      [
-        3
-      ],
-      [
-        4
-      ]
-    ],
-    "view": {
-      "model": "frogs.glb",
-      "yaw": 78,
-      "pitch": 6,
-      "zoom": 1
-    }
-  },
-  {
-    "slug": "probable-cause",
-    "title": "Probable Cause",
-    "blurb": "A 3D-printed bluffing game at the border",
-    "course": "DESN 172 Game Design",
-    "paras": [
-      "Probable Cause is a tabletop game where smugglers try to bluff their way through a border checkpoint in identical box trucks, while one Border Patrol agent tries to figure out who's lying, one door at a time. It plays 3 to 5 people (2 with a variant) in about 20 to 30 minutes.",
-      "Every truck looks and weighs the same, so the agent can't learn anything from the pieces. All they can go on is how people act, like who's rushing, who's stalling, or who suddenly won't stop talking. The smugglers load their trucks together while the agent looks away, so they know exactly what everyone else is carrying. That means they can snitch on each other, pretend to, or make a deal and break it two turns later. The title comes from the legal idea that you need a reason to search someone. If the agent opens a clean truck, the driver files a complaint and the agent loses their next search.",
-      "I modeled every part from scratch in PTC Onshape and printed the whole game on my Bambu Lab H2D, about 20 hours over 3 days. The board is three dovetailed pieces, the trucks have working wheels and magnetic rear hatches that hold exactly four boxes, and the agent wears a magnetic badge so you don't have to poke holes in your shirt. The only thing I bought was two spools of filament. I designed the graphics in Illustrator and the 8-page rulebook in Figma, then printed, stitched and trimmed it myself.",
-      "To balance the rules I wrote a Monte Carlo simulation in Python that plays the game 20,000 times per setup with simple bots. My first version had the agent winning over 90% of games, which is how the clean-truck complaint rule was born. After a few rounds of changes every seat wins close to its fair share, so it really comes down to how well you read the people at the table. At our first family game night, my wife played the agent and our toy poodle Beanie won 5 to 1. You can't read a poodle."
-    ],
-    "software": [
-      "PTC Onshape",
-      "Bambu Studio",
-      "Adobe Illustrator",
-      "Figma",
-      "Python",
-      "Blender"
-    ],
-    "book": {"label":"Instruction manual","pages":8,"size":[880,1360]},
-    "rows": [[1], [2, 3, 4]],
-    "view": {
-      "model": "probable.glb",
-      "yaw": 150,
-      "pitch": 38,
-      "zoom": 1,
-      "exposure": 0.95
-    }
-  },
-  {
-    "slug": "dog-scene",
-    "title": "3D Dog Scene",
-    "blurb": "A Blender dachshund named after my poodle",
-    "course": "3D Modeling - Project 2",
-    "paras": [
-      "The second project of my 3D Modeling class was a follow-along exercise in which the class models a Paw Patrol dog. Some of us decided to get a bit more creative and model an original dog, which Professor Voldman encouraged. I modeled a dachshund, and named him \"Beanie\" after my own puppy at home. This was the first project in which I abstained from leveraging my prior experience in NURBS-based CAD (Onshape/Fusion), which is more of an engineering tool, in favor of mesh-based CAD (Blender), which is a tool more commonly used for animation and digital design. The modeling process is completely different, with NURBS-based CAD relying on dimensional drawings and mesh-based CAD being more akin to sculpting. This project gave me insight into the inner-workings of Blender, with a more detailed foray into the lighting aspect of 3D rendering."
-    ],
-    "software": [
-      "Blender 4.5"
-    ],
-    "rows": [
-      [
-        1
-      ],
-      [
-        2
-      ],
-      [
-        3
-      ],
-      [
-        4
-      ]
-    ],
-    "view": {
-      "model": "dog.glb",
-      "yaw": 35,
-      "pitch": 8,
-      "zoom": 1
-    }
-  },
-  {
-    "slug": "air-towel",
-    "title": "Air Towel",
-    "blurb": "A handheld dryer that replaces the bath towel",
-    "course": "DESN 370 Entrepreneurship For Designers",
-    "paras": [
-      "The Air Towel is a handheld device that dries you off after a shower with a thin blade of fast-moving air instead of a towel. Bath towels sit damp in a warm bathroom and grow bacteria within days, and rubbing your skin with one is rougher on it than most people think. The Air Towel never touches you, and it cuts down on the towel laundry a household runs every week.",
-      "The class was about taking a product from idea to pitch, so I treated it like a real hardware startup: market sizing, a bill of materials, cost of goods, a stage-gate plan and a technical whitepaper, ending in a pitch deck. The engineering side is where I had the most fun. A single motor can't push enough air through a 1 mm slit, so the design stacks three small high-speed motors in series with stator vanes between them. The blade and vane counts are prime numbers (11 and 13) so it hums instead of whistling. A tapered \"coat-hanger\" plenum spreads the air evenly across the 5-inch nozzle, and the power electronics live in a separate spine along the back, away from the air path.",
-      "I modeled the full assembly in PTC Onshape, including the motors, heater, filter, buttons, screen, magnetic wall mount and the safety plug on the cord, then textured and rendered it in Blender. I also made a cut-in-half version to show how everything fits inside."
-    ],
-    "software": [
-      "PTC Onshape",
-      "Blender",
-      "Pixelmator Pro",
-      "Google Slides"
-    ],
-    "rows": [[1], [2], [3]],
-    "view": {
-      "model": "airtowel.glb",
-      "yaw": 28,
-      "pitch": 8,
-      "zoom": 1,
-      "explode": true,
-      "explodeScale": 1.6,
-      "exposure": 1.05
-    }
-  },
-  {
-    "slug": "kitchen-scene",
-    "title": "3D Kitchen Scene",
-    "blurb": "A kettle, teacup and laptop, modeled from scratch",
-    "course": "3D Modeling - Project 1",
-    "paras": [
-      "Tasked with designing a kettle and two other objects of our choice, I leveraged my prior experience with NURBS-based CAD software to model the kettle, a teacup, and a laptop. I then took it a step further and modeled all the background assets as well, creating a detailed kitchen counter complete with cabinets, drawers, tile backsplash, and an outlet. Fun fact, you can actually see me designing this scene on the laptop screen! I took a screenshot of Onshape after I finished the modeling phase and composited the screenshot into the laptop within Blender. This project was by far the most time consuming of any class this semester, but I think it was well worth the effort. I hope you agree!"
-    ],
-    "software": [
-      "PTC Onshape",
-      "Blender 4.5"
-    ],
-    "rows": [[1], [2, 3], [4, 5], [6]],
-    "view": {
-      "model": "kitchen.glb",
-      "yaw": 12,
-      "pitch": 14,
-      "zoom": 1,
-      "ground": false,
-      "target": [
-        0,
-        0.18,
-        0
-      ]
-    }
-  },
-  {
-    "slug": "schrodingers-american",
-    "title": "Schrödinger's American",
-    "blurb": "A case-file booklet on growing up undocumented",
-    "course": "DESN 245 Typography II",
-    "paras": [
-      "The brief asked for a booklet and a poster built around at least three texts with different perspectives on one topic. I chose growing up undocumented in the United States, and instead of collecting other people's writing, I wrote all of it myself: a poem called \"Original Sin,\" a personal essay called \"The Price of Home\" about enlisting in the Army as a 68W combat medic to earn my citizenship, and \"The Sins of Our Fathers,\" a debate-style essay that argues both sides like a courtroom. I didn't think it was right to borrow someone else's words when I had lived it.",
-      "The whole booklet is designed to look and feel like a USCIS case file. When I was younger I couldn't afford a lawyer, so I filled out hundreds of pages of that paperwork myself, and I wanted the design to feel just as cold and bureaucratic. Article titles are set in Nitti Typewriter for the government-document tone. Body copy is Freight Text, a serif that keeps the heavier arguments grounded. Headers and captions use Interstate, which is based on the lettering on U.S. highway signs, since the whole topic is about crossing borders. Inside, I included my Army service portrait from 2017 in a collage cut-out style inspired by Carin Goldberg's cover for \"Kafka's Last Trial.\"",
-      "The poster, also titled \"Original Sin,\" is a hand drawn illustration of a hand reaching for an apple, after Hugo van der Goes's The Fall of Man.",
-      "I didn't want a generic mockup, so I modeled the booklet cover in PTC Onshape and 3D printed it. Beige PLA gives it the look of a manila folder, black PLA forms the lettering and a cat made of stars and stripes on the front, and neodymium magnets snap it shut. A normal printed hinge would pinch and wear out the spine, so I designed a dual-pivot hinge and sewed the pages directly into it. I then rendered all of the deliverables in Blender."
-    ],
-    "software": [
-      "Adobe InDesign",
-      "Adobe Photoshop",
-      "PTC Onshape",
-      "Blender"
-    ],
-    "book": {"label":"The case-file booklet","pages":16,"size":[1144,1463]},
-    "rows": [[1, 3], [2, 4], [5]],
-    "view": {
-      "model": "schrodinger.glb",
-      "yaw": 0,
-      "pitch": 62,
-      "zoom": 1,
-      "explode": true,
-      "explodeScale": 2.2
     }
   }
 ];

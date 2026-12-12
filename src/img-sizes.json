@@ -279,22 +279,6 @@
 1920,
 1080
 ],
-"probable-cause/01.webp": [
-2400,
-1600
-],
-"probable-cause/02.webp": [
-2400,
-1800
-],
-"probable-cause/03.webp": [
-2400,
-1800
-],
-"probable-cause/04.webp": [
-2400,
-1800
-],
 "schrodingers-american/01.webp": [
 2400,
 2400
@@ -314,5 +298,65 @@
 "schrodingers-american/05.webp": [
 2400,
 1800
+],
+"timeline/01.webp": [
+2400,
+1350
+],
+"timeline/02.webp": [
+932,
+1356
+],
+"timeline/03.webp": [
+1902,
+1338
+],
+"timeline/04.webp": [
+1356,
+932
+],
+"timeline/05.webp": [
+2400,
+675
+],
+"timeline/06.webp": [
+2400,
+660
+],
+"timeline/07.webp": [
+2400,
+1350
+],
+"timeline/08.webp": [
+2400,
+1350
+],
+"timeline/09.webp": [
+2400,
+1350
+],
+"timeline/10.webp": [
+2400,
+907
+],
+"timeline/11.webp": [
+2400,
+1161
+],
+"timeline/12.webp": [
+2400,
+1008
+],
+"timeline/13.webp": [
+936,
+702
+],
+"timeline/sidekick.webp": [
+1920,
+1080
+],
+"timeline/walkthrough.webp": [
+1920,
+1080
 ]
 }

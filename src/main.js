@@ -162,6 +162,7 @@ function showProject(slug) {
         </aside>
       </div>
       ${p.book ? `<section class="book-sec"><p class="label">${p.book.label}</p><div class="book-host"></div><p class="book-hint">Click a page or use the arrow keys to turn it</p></section>` : ""}
+      ${(p.videos || []).map((f) => `<section class="vid-sec"><p class="label">${f.label}</p><video src="${dir}${f.src}" poster="${dir}${f.poster}" width="${f.w}" height="${f.h}" muted loop playsinline controls preload="none"></video></section>`).join("")}
       <section class="gallery">${gallery}</section>
       <a class="next" href="#/${next.slug}" data-sfx>
         <span class="label">Next project</span>
@@ -173,6 +174,16 @@ function showProject(slug) {
   scrollTo(0, 0);
   requestAnimationFrame(() => page.classList.add("show"));
   page.querySelectorAll(".gallery img").forEach((img) => img.addEventListener("click", () => lightbox(img.src)));
+  const vids = page.querySelectorAll(".vid-sec video");
+  if (vids.length) {
+    // play each video while it's on screen, pause it once you scroll past
+    const io = new IntersectionObserver((list) => list.forEach((e) => {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    }), { threshold: 0.45 });
+    vids.forEach((v) => io.observe(v));
+    disposePage = () => io.disconnect();
+  }
   if (p.book) mountBook($(".book-host", page), { ...p.book, dir: `assets/book/${slug}/` }, () => audio.play("slide"));
 
   if (v.game) {

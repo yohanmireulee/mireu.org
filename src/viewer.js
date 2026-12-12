@@ -106,8 +106,10 @@ export class Viewer {
       this.ground = g;
     }
     this.parts = this.meshes.map((m) => {
+      // a model can say exactly where each part goes when pulled apart, otherwise parts move out from the middle
+      const set = m.userData.explode ?? m.parent?.userData?.explode;
       const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());
-      return { m, base: m.position.clone(), d: c.sub(center) };
+      return { m, base: m.position.clone(), d: set ? new THREE.Vector3(...set) : c.sub(center), set: !!set, hide: !!m.userData.hideOnExplode };
     });
     if (this.opt.cutaway) this.setupCutaway();
     this.resetView(true);
@@ -118,7 +120,8 @@ export class Viewer {
     const k = this.opt.explodeScale ?? 1.1;
     for (const p of this.parts) {
       const off = p.d.clone().multiplyScalar(t * k);
-      if (p.d.length() < this.radius * 0.05) off.y += t * this.radius * 0.25;
+      if (!p.set && p.d.length() < this.radius * 0.05) off.y += t * this.radius * 0.25;
+      if (p.hide) p.m.visible = t < 0.02;
       const local = off.clone();
       if (p.m.parent && p.m.parent !== this.model) {
         const inv = new THREE.Matrix4().copy(p.m.parent.matrixWorld).invert().setPosition(0, 0, 0);
