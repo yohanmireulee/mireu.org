@@ -5,15 +5,16 @@ export const projects = [
     "blurb": "A day planner for the iPhone Duo, and a desk screen to go with it",
     "course": "DESN 263 App Design and DESN 395 Senior Capstone",
     "paras": [
-      "Timeline Pro is a day planner I designed for the iPhone Duo in App Design, and the Timeline Sidekick is a desk screen I built to go with it for my senior capstone. I keep the big stuff in Calendar and my tasks in Reminders, but neither one tells me how long anything takes. Ten tasks could be an hour or an all-nighter, and a list doesn't tell you which. In Timeline Pro every task is a block, and the size of the block is how long it takes, so you can see how packed your day is before you read a single word.",
-      "You only type when you make a task. After that it's all dragging blocks out of the Task Bin, where the stuff you do every week lives, and anything you don't get to goes into the Carryover bin for tomorrow. Blocks snap into place or bounce back if they don't fit, the editing tools stay hidden until you tap Edit, and a red line marks the current time with everything before it faded out. It reads your Calendar and Reminders but never writes to them, and there's no account or cloud behind any of it. Before designing anything I talked to a few people about how they plan their day, and the Live Notification on the Lock Screen, Magnetic Linking and the Carryover bin all came out of those conversations.",
-      "I started out designing for the regular iPhone. Then the iPhone Duo came out mid-semester, so I preordered one and moved the whole design over. The Duo has four ways to hold it, so the app has four layouts: closed for a quick check on the cover screen, open for planning, sideways with the month on one screen and the day on the other, and tent mode, which sits on your desk and only shows the next few hours. The first Duo version meant rebuilding all 33 iPhone screens for every pose, 114 screens in all. Thankfully most of that was copy, paste and adjust. Everything was built in Figma on top of Apple's iOS 27 kit, with variables so dark mode is the same design with one setting flipped.",
-      "The catch is that Timeline Pro lives on my phone. Every time I check what's next I unlock my phone, and five minutes later I'm watching YouTube Shorts. So for my capstone I built a screen that keeps my day on my desk, kind of like tent mode but all day long. The Sidekick is a 14.5 inch touchscreen at 2560 by 720, run by a Raspberry Pi 5 that syncs with my iPhone over Bluetooth, with no server and no account, and the whole thing runs off one USB-C cable. Since the screen is so long and thin, time runs sideways like a ruler. It shows about five hours around right now, so even a 30-minute block has room for a title, and the scroll bar along the bottom doubles as a map of the whole day. If you swipe ahead, it slides back to now after 15 seconds. It uses Inter instead of SF Pro, since Apple's license only allows SF Pro on Apple devices.",
-      "Before the final design I printed a simpler version in brass PLA on my Bambu Lab H2D, so I could test the screen, the electronics and the software on my desk. The final design is oiled walnut and brass with a cork base. The screen tilts back on a tension hinge, and everything inside is held together with real screws, threaded inserts and standoffs, so it could actually be built. There are no vents either, since the Pi barely breaks a sweat running a calendar. I modeled and rendered the whole thing in Blender. Drag the model on this page to look around, or use the Explode slider to take it apart."
+      "Timeline Pro is a day planner I designed for the iPhone Duo, and the Timeline Sidekick is a desk screen I built to go with it. Calendar and Reminders tell me what I need to do, but not how long any of it takes. In Timeline Pro every task is a block, and the bigger the block, the longer it takes, so you can see how packed your day is at a glance. You only type when you make a task. After that it's all dragging blocks in from the Task Bin, and anything you don't get to goes into the Carryover bin for tomorrow.",
+      "I designed it in Figma for all four ways you can hold the Duo: closed, open, sideways and tent mode. Then I built the app itself in Xcode. It reads your Calendar and Reminders but never writes to them, and there's no account or cloud behind any of it.",
+      "The catch is that the app lives on my phone, and every time I check what's next I end up watching YouTube Shorts. The Sidekick keeps my day on my desk instead. It's a 14.5 inch, 2560 by 720 touchscreen run by a Raspberry Pi 5, which syncs with my iPhone over Bluetooth through a companion app I wrote in VS Code. The screen is long and thin, so time runs sideways, about five hours at a time, and it slides back to now after you swipe away.",
+      "I modeled the enclosure in PTC Onshape and printed a simpler version in brass PLA on my Bambu Lab H2D to test the screen and electronics on my desk. The final design is walnut and brass with a cork base, and the screen tilts back on a tension hinge. I rendered it in Blender. Drag the model to look around, or use the Explode slider to take it apart."
     ],
     "software": [
       "Figma",
-      "FigJam",
+      "Xcode",
+      "VS Code",
+      "PTC Onshape",
       "Blender",
       "Bambu Studio"
     ],
@@ -61,8 +62,7 @@ export const projects = [
         11
       ],
       [
-        12,
-        13
+        12
       ]
     ],
     "view": {
